@@ -8,118 +8,300 @@ const buster = `${base}images/MegaBuster Images`;
 const can = `${base}images/Can Crusher Toy Images`;
 ---
 
+<Layout title="projects">
+  <section class="projects-section">
+    <header class="projects-header">
+      <h1 class="brutal-title">PROJECTS</h1>
+      <p class="projects-subtitle">BUILDS, MECHANISMS, AND DESIGN PROJECTS</p>
+    </header>
+
+    <div class="projects-grid">
+      <div class="project-card project-card--coming-soon" aria-label="4th-Year Capstone Project — Coming Soon">
+        <div class="card-image coming-soon-placeholder">
+          <span class="coming-soon-badge">COMING SOON</span>
+          <span class="coming-soon-sub">IN PROGRESS · 2026–2027</span>
+        </div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <h3>4TH-YEAR CAPSTONE</h3>
+            <span class="card-arrow" aria-hidden="true">✦</span>
+          </div>
+          <p>
+            Autonomous mobility assistance device combining mechanical design, robotics, and
+            embedded controls. Full build log and test results coming soon.
+          </p>
+        </div>
+      </div>
+
+      <a href={`${base}projects/benchy-mover/`} class="project-card">
+        <div class="card-image">
+          <img src={`${arm}/111.png`} alt="Benchy Mover (4DOF arm) preview" loading="lazy" decoding="async" />
+        </div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <h3>BENCHY MOVER (4-DOF)</h3>
+            <span class="card-arrow" aria-hidden="true">✦</span>
+          </div>
+          <p>
+            ME380 team project: move 3D Benchies with constraints on precision, dexterity, and
+            strength-to-weight. Full portfolio and PDF on the project page.
+          </p>
+        </div>
+      </a>
+
+      <a href={`${base}projects/robot-arm/`} class="project-card">
+        <div class="card-image">
+          <img src={`${arm}/1.JPG`} alt="ASTROBRA project cover" loading="lazy" decoding="async" />
+        </div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <h3>ASTROBRA</h3>
+            <span class="card-arrow" aria-hidden="true">✦</span>
+          </div>
+          <p>4-axis arm with user arm tracking and computer-vision gesture control.</p>
+        </div>
+      </a>
+
+      <a href={`${base}projects/mega-man-buster-toy/`} class="project-card">
+        <div class="card-image">
+          <img src={`${buster}/11.jpg`} alt="Mega Man Buster Toy preview" loading="lazy" decoding="async" />
+        </div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <h3>MEGA MAN BLASTER</h3>
+            <span class="card-arrow" aria-hidden="true">✦</span>
+          </div>
+          <p>Ping-pong launching Mega Buster with free-fire and charge-up modes (WIP).</p>
+        </div>
+      </a>
+
+      <a href={`${base}projects/guitar-robot/`} class="project-card">
+        <div class="card-image">
+          <img src={`${base}images/portfolio-docx/image3.png`} alt="Guitar playing robot project cover" loading="lazy" decoding="async" />
+        </div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <h3>GUITAR PLAYING ROBOT</h3>
+            <span class="card-arrow" aria-hidden="true">✦</span>
+          </div>
+          <p>Electromechanical build for automated strumming on a real guitar.</p>
+        </div>
+      </a>
+
+      <a href={`${base}projects/can-crusher/`} class="project-card">
+        <div class="card-image">
+          <img src={`${can}/7.jpeg`} alt="Can crusher project cover" loading="lazy" decoding="async" />
+        </div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <h3>CAN CRUSHER</h3>
+            <span class="card-arrow" aria-hidden="true">✦</span>
+          </div>
+          <p>Hydraulic/pneumatic can crusher + zipline toy, designed, built, and showcased.</p>
+        </div>
+      </a>
+    </div>
+  </section>
+</Layout>
+
 <style>
-  h1 {
+  .projects-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: clamp(2rem, 5vh, 3.5rem) 1.25rem 5rem;
+  }
+
+  .projects-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .brutal-title {
+    margin: 0;
+    font-family: var(--font-display, 'Bowlby One', Impact, sans-serif);
+    font-weight: 400;
+    font-size: clamp(2.6rem, 6vw, 4.25rem);
+    letter-spacing: 0.02em;
+    line-height: 1;
+    text-transform: uppercase;
     text-align: left;
-    font-size: 60px;
-    margin-bottom: 1rem;
+  }
+
+  .projects-subtitle {
+    margin: 0;
+    font-family: var(--font-sans, 'Space Grotesk', sans-serif);
+    font-size: clamp(0.82rem, 1.5vw, 0.98rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.4rem 0.9rem;
+    border: 3px solid var(--border-color);
+    box-shadow: 4px 4px 0 var(--shadow-color);
+    background: var(--surface-bg);
+    backdrop-filter: blur(2px);
   }
 
   .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-    gap: 2.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 2rem;
   }
 
   .project-card {
-    display: grid;
-    grid-template-rows: auto 1fr;
-    gap: 0.9rem;
-    background: rgba(220, 220, 255, 0.08);
-    border: 2px solid var(--nav-border);
-    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface-bg);
+    border: 3px solid var(--border-color);
+    border-radius: 0;
     padding: 1.25rem;
     text-align: left;
-    box-shadow: 10px 10px 0 var(--link-color);
-    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
-    cursor: pointer;
-    color: inherit;
+    box-shadow: 6px 6px 0 var(--shadow-color);
+    backdrop-filter: blur(3px);
+    color: var(--text-color);
     text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
   }
 
   .project-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 8px 8px 0 var(--link-hover);
-    border-color: var(--link-hover);
+    transform: translate(3px, 3px);
+    box-shadow: 3px 3px 0 var(--shadow-color);
+    background: var(--surface-hover);
+    color: var(--text-color);
   }
 
-  .project-card img {
+  .project-card:active {
+    transform: translate(6px, 6px);
+    box-shadow: 0 0 0 var(--shadow-color);
+  }
+
+  .card-image {
+    border: 2px solid var(--border-color);
+    background: rgba(0, 0, 0, 0.2);
+    line-height: 0;
+    overflow: hidden;
+  }
+
+  .card-image img {
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
     object-position: center;
-    border-radius: 14px;
-    border: 2px solid rgba(255, 255, 255, 0.10);
-    background: rgba(0, 0, 0, 0.12);
+    display: block;
+    border-radius: 0;
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding-top: 1.1rem;
+    flex: 1;
+  }
+
+  .card-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--border-color);
   }
 
   .project-card h3 {
-    margin: 0.5rem 0;
+    margin: 0;
+    font-family: var(--font-display, 'Bowlby One', Impact, sans-serif);
+    font-weight: 400;
+    font-size: 1.25rem;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+    color: var(--text-color);
+  }
+
+  .card-arrow {
+    font-family: var(--font-sans, 'Space Grotesk', sans-serif);
+    font-size: 1rem;
+    font-weight: 700;
     color: var(--link-color);
-    font-size: 1.35rem;
+    flex-shrink: 0;
+    transition: transform 0.12s ease;
+  }
+
+  .project-card:hover .card-arrow {
+    transform: translateX(4px);
   }
 
   .project-card p {
-    font-size: 1rem;
-    color: var(--text-color);
-    opacity: 0.9;
     margin: 0;
-    line-height: 1.45;
+    font-family: var(--font-sans, 'Space Grotesk', sans-serif);
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--text-color);
+    opacity: 0.92;
   }
 
   @media (max-width: 520px) {
     .projects-grid {
       grid-template-columns: 1fr;
     }
-    .project-card {
-      box-shadow: 7px 7px 0 var(--link-color);
-    }
+  }
+
+  .project-card--coming-soon {
+    cursor: default;
+    pointer-events: none;
+    border-style: dashed;
+    opacity: 0.88;
+  }
+
+  .project-card--coming-soon:hover,
+  .project-card--coming-soon:active {
+    transform: none;
+    box-shadow: 6px 6px 0 var(--shadow-color);
+    background: var(--surface-bg);
+  }
+
+  .project-card--coming-soon:hover .card-arrow {
+    transform: none;
+  }
+
+  .coming-soon-placeholder {
+    aspect-ratio: 4 / 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1.5rem;
+    line-height: 1.2;
+    text-align: center;
+    background: repeating-linear-gradient(
+      -45deg,
+      rgba(167, 139, 250, 0.06),
+      rgba(167, 139, 250, 0.06) 10px,
+      transparent 10px,
+      transparent 20px
+    );
+  }
+
+  .coming-soon-badge {
+    font-family: var(--font-display, 'Bowlby One', Impact, sans-serif);
+    font-size: 1.35rem;
+    line-height: 1.1;
+    letter-spacing: 0.05em;
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--border-color);
+    box-shadow: 3px 3px 0 var(--shadow-color);
+    background: var(--surface-bg);
+    color: var(--text-color);
+  }
+
+  .coming-soon-sub {
+    font-family: var(--font-sans, 'Space Grotesk', sans-serif);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--link-color);
   }
 </style>
-
-<Layout title="projects">
-  <section class="section">
-    <h1><b>projects</b></h1>
-
-    <div class="projects-grid">
-      <a href={`${base}projects/benchy-mover/`} class="project-card">
-        <img src={`${arm}/111.png`} alt="Benchy Mover (4DOF arm) preview" />
-        <h3>Benchy Mover (4DOF arm)</h3>
-        <p>
-          ME380 team project: move 3D Benchies with constraints on precision, dexterity, and
-          strength-to-weight—full portfolio and PDF on the project page.
-        </p>
-      </a>
-
-      <a href={`${base}projects/robot-arm/`} class="project-card">
-        <img src={`${arm}/1.JPG`} alt="ASTROBRA project cover" />
-        <h3>ASTROBRA</h3>
-        <p>4-axis arm with user arm tracking and computer-vision gesture control.</p>
-      </a>
-
-      <a href={`${base}projects/mega-man-buster-toy/`} class="project-card">
-        <img src={`${buster}/11.jpg`} alt="Mega Man Buster Toy preview" />
-        <h3>Mega Man Buster Toy</h3>
-        <p>Ping-pong launching Mega Buster with free-fire and charge-up modes (WIP).</p>
-      </a>
-
-      <a href={`${base}projects/guitar-robot/`} class="project-card">
-        <img src={`${base}images/portfolio-docx/image3.png`} alt="Guitar playing robot project cover" />
-        <h3>Guitar Playing Robot</h3>
-        <p>Electromechanical build for automated strumming on a real guitar.</p>
-      </a>
-
-      <a href={`${base}projects/can-crusher/`} class="project-card">
-        <img src={`${can}/7.jpeg`} alt="Can crusher project cover" />
-        <h3>Can Crusher</h3>
-        <p>Hydraulic/pneumatic can crusher + zipline toy—designed, built, and showcased.</p>
-      </a>
-
-      <a href={`${base}projects/bubble-gum/`} class="project-card">
-        <img src={`${base}images/portfolio-docx/image12.png`} alt="Gumball machine project cover" />
-        <h3>Gumball Machine</h3>
-        <p>Wood-built, food-finish gumball dispenser—functional and fully assembled.</p>
-      </a>
-    </div>
-  </section>
-</Layout>

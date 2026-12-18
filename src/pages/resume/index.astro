@@ -1,71 +1,156 @@
 ---
-import Layout from '../../components/Layout.astro'; // if you're using a layout
+import Layout from '../../components/Layout.astro';
+
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+const resumePdf = `${base}resumes/sma_resume_nosummary.pdf`; // Change filename here if you rename the PDF
 ---
 
-<style>
-h1 {text-align: left; font-size: 60px;}
-p {text-align: left;}
-div {text-align: center;}
-header {font-style: "Segoe UI";}
+<Layout title="resume">
+  <section class="resume-section">
+    <header class="resume-header">
+      <h1 class="brutal-title">RESUME</h1>
+      <div class="resume-actions">
+        <a href={resumePdf} target="_blank" rel="noopener noreferrer" class="brutal-action-btn">
+          <span>OPEN IN NEW TAB</span>
+          <span class="btn-icon" aria-hidden="true">↗</span>
+        </a>
+        <a href={resumePdf} download class="brutal-action-btn">
+          <span>DOWNLOAD PDF</span>
+          <span class="btn-icon" aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </header>
 
-  .page-content {
-    margin: auto;
-    padding: 0 1.5rem;
-    max-width: 1000px;
-    background-color: transparent;
+    <div class="pdf-frame">
+      <iframe
+        src={resumePdf}
+        title="Saleem Mohammed Ali Resume"
+        class="pdf-viewer"
+      ></iframe>
+    </div>
+
+    <p class="pdf-fallback">
+      Can't see the embedded PDF on your browser?
+      <a href={resumePdf} download>Download it directly here.</a>
+    </p>
+  </section>
+</Layout>
+
+<style>
+  .resume-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: clamp(2rem, 5vh, 3.5rem) 1.25rem 5rem;
   }
 
-<style>
-    .resume-link {
-      display: inline-block;
-      padding: 0.75rem 1.5rem;
-      background-color: var(--link-color);
-      color: white;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: bold;
-      transition: background 0.3s ease;
+  .resume-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .brutal-title {
+    margin: 0;
+    font-family: var(--font-display, 'Bowlby One', Impact, sans-serif);
+    font-weight: 400;
+    font-size: clamp(2.6rem, 6vw, 4.25rem);
+    letter-spacing: 0.02em;
+    line-height: 1;
+    text-transform: uppercase;
+    text-align: left;
+  }
+
+  .resume-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .brutal-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 1.25rem;
+    font-family: var(--font-display, 'Bowlby One', Impact, sans-serif);
+    font-weight: 400;
+    font-size: 0.98rem;
+    letter-spacing: 0.04em;
+    color: var(--text-color);
+    background: var(--surface-bg);
+    border: 3px solid var(--border-color);
+    box-shadow: 5px 5px 0 var(--shadow-color);
+    backdrop-filter: blur(3px);
+    text-decoration: none;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+  }
+
+  .brutal-action-btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0 var(--shadow-color);
+    background: var(--surface-hover);
+    color: var(--text-color);
+  }
+
+  .brutal-action-btn:active {
+    transform: translate(5px, 5px);
+    box-shadow: 0 0 0 var(--shadow-color);
+  }
+
+  .btn-icon {
+    font-family: var(--font-sans, 'Space Grotesk', sans-serif);
+    font-weight: 700;
+    color: var(--link-color);
+  }
+
+  .pdf-frame {
+    border: 3px solid var(--border-color);
+    box-shadow: 8px 8px 0 var(--shadow-color);
+    background: var(--surface-bg);
+    line-height: 0;
+  }
+
+  .pdf-viewer {
+    width: 100%;
+    height: min(85vh, 950px);
+    border: none;
+    display: block;
+    background: #ffffff;
+  }
+
+  .pdf-fallback {
+    margin: 1.5rem 0 0;
+    font-family: var(--font-sans, 'Space Grotesk', sans-serif);
+    font-size: 0.95rem;
+    text-align: center;
+    color: var(--text-color);
+  }
+
+  .pdf-fallback a {
+    color: var(--link-color);
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 640px) {
+    .resume-header {
+      align-items: flex-start;
     }
 
-    .resume-link:hover {
-      background-color: var(--link-hover);
+    .resume-actions {
+      width: 100%;
     }
 
-    iframe.pdf-viewer {
-      border: 2px solid var(--link-color);
-      border-radius: 8px;
+    .brutal-action-btn {
+      flex: 1;
+      justify-content: center;
     }
 
-    h1 {
-      margin-bottom: 1rem;
+    .pdf-viewer {
+      height: 70vh;
     }
+  }
 </style>
-
-<Layout title="resume">
-  <section class="page-section">
-    <h1>resume</h1>
-
-    <!-- Download Button -->
-    <a href={`${base}resumes/sma_resume.pdf`} target="_blank" rel="noopener noreferrer" class="resume-link" style="color:var(--link-color)">
-       open in new tab
-    </a>
-
-    <!-- Spacer -->
-    <div style="height: 2rem;"></div>
-
-    <!-- Embedded PDF Viewer -->
-    <iframe 
-      src={`${base}resumes/sma_resume.pdf`} 
-      width="100%" 
-      height="800px" 
-      class="pdf-viewer"
-    > </iframe>
-      <div>
-        if your browser does not support embedded pdfs, 
-        <a href={`${base}resumes/sma_resume.pdf`} download class="resume-link" style="color:var(--link-color)">
-            download here instead.
-        </a>        
-      </div>
-</Layout>
